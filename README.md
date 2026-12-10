@@ -1,5 +1,7 @@
 # Silent Data Failure Guard (Free) for n8n
 
+[![test](https://github.com/velox-jp/n8n-silent-data-failure-guard/actions/workflows/test.yml/badge.svg)](https://github.com/velox-jp/n8n-silent-data-failure-guard/actions/workflows/test.yml)
+
 Catch n8n runs that "succeed" with empty or incomplete data — inside the workflow, with no external monitoring service or n8n API key.
 
 n8n's Error Workflow tells you when a run **crashes**. It does not tell you when a run **finishes "successfully" with no data**, or with a key field missing. The Guard is one Code node that you place after the node you want to check. When the data is empty or the field is missing, it fails the run on purpose, so your Error Workflow alerts you.
@@ -38,6 +40,16 @@ n8n's Error Workflow tells you when a run **crashes**. It does not tell you when
 5. For alerts: import `workflows/free/error-alert-free.json`, set the SMTP credential and recipient in **Send Email**, and **Publish** it (n8n asks for a version name; the default is fine). In n8n 2.45.5, an Error Workflow that is not published does not run. Then, in your workflow's **...** → **Settings**, set **Error Workflow (to notify when this one errors)** to **Silent Data Failure Guard (Free) - Error Alert (Email)**.
 
 Alerts are sent only for runs started by a trigger (schedule, webhook, and so on). In our check on n8n 2.45.5, a run started with the **Execute** button did not send an alert. Sending the email itself has not been tested (it needs your SMTP credential).
+
+## Tests
+
+`tests/run-free.mjs` runs the Guard code outside n8n against every case in `test-data/free` (Node.js 18 or later). It also checks that the example workflow contains the same Guard code. GitHub Actions runs it on every push.
+
+```
+node tests/run-free.mjs
+```
+
+This checks the Guard's logic only. The setup in n8n itself (Always Output Data, Error Workflow, email) was checked by hand on n8n 2.45.5, as described above.
 
 ## Free and Pro
 
