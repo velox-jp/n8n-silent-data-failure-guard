@@ -6,7 +6,7 @@ Catch n8n runs that "succeed" with empty or incomplete data — inside the workf
 
 n8n's Error Workflow tells you when a run **crashes**. It does not tell you when a run **finishes "successfully" with no data**, or with a key field missing. The Guard is one Code node that you place after the node you want to check. When the data is empty or the field is missing, it fails the run on purpose, so your Error Workflow alerts you.
 
-- **Version:** 1.0
+- **Version:** 1.1
 - **Tested on:** self-hosted n8n 2.45.5 (Community Edition). Other versions and n8n Cloud have not been tested.
 - **Uses only built-in nodes.**
 - **Requirements:** n8n 2.x. For email alerts, an SMTP account set up as an n8n credential.
