@@ -1,0 +1,1 @@
+{"name": "All items empty", "description": "An API returns [{}, {}]. Reported as empty output only.", "runs": [[{}, {}]], "expect": {"status": "error", "messageIncludes": ["Received 0 items", "2 empty item(s) ignored"]}}

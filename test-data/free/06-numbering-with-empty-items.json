@@ -1,0 +1,1 @@
+{"name": "Item numbers count empty items", "description": "Item #1 is empty and item #4 has no id. Before v1.1 the message said #2.", "runs": [[{}, {"id": 1}, {"id": 2}, {"name": "x"}]], "expect": {"status": "error", "messageIncludes": ["in 2 of 4 item(s) (#1, #4)"]}}

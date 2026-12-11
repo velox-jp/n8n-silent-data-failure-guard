@@ -16,7 +16,7 @@ n8n's Error Workflow tells you when a run **crashes**. It does not tell you when
 | Check | Example it catches |
 |-------|--------------------|
 | Empty output | A query returns 0 rows, or an API returns `[{}, {}]` |
-| One required field | `id` is missing, `null`, or `""` in some items |
+| One required field | `id` is missing, `null`, or `""` in some items. An empty item (`{}`) among real ones counts as missing |
 
 ## What's included
 
@@ -49,7 +49,14 @@ Alerts are sent only for runs started by a trigger (schedule, webhook, and so on
 node tests/run-free.mjs
 ```
 
-This checks the Guard's logic only. The setup in n8n itself (Always Output Data, Error Workflow, email) was checked by hand on n8n 2.45.5, as described above.
+This checks the Guard's logic only. The setup in n8n itself (Always Output Data, Error Workflow, email) was checked by hand on n8n 2.45.5 with v1.0, as described above. v1.1 changes only the checking logic inside the Code node.
+
+## Changes
+
+**v1.1** (bug fixes)
+
+- Empty items were skipped by the required-field check, so 1 real item followed by 999 empty items passed. Empty items now count as items without the field. A run that passed with v1.0 can now fail: that is the fix.
+- Item numbers in the message (`#2`) skipped empty items. They are now positions in the input, as n8n shows them.
 
 ## Free and Pro
 
